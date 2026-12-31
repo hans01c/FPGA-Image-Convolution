@@ -1,0 +1,28 @@
+# Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.qar
+*.qarlog
+*.bak
+
+# ModelSim / Questa
+work/
+transcript
+*.wlf
+*.vcd
+
+# Testbench output
+/fpga/verilog_out.pgm
+/fpga/verilog_diff.pgm
+/fpga/verilog_sim_log
+
+# CPU/GPU builds and output
+/software/conv_cpu
+/software/conv_gpu
+*.exe
+/software/out_cpu/*
+/software/out_gpu/*
+!.gitkeep
