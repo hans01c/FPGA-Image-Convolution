@@ -27,7 +27,9 @@ The goal is to compare **performance, power efficiency, and area efficiency** be
 ## Repository Structure
 ```text
 .
-├── docs/report.pdf      Full lab report
+├── docs/
+│   ├── report.pdf       Full lab report
+│   └── diagrams/        Comparison diagrams (PNG)
 ├── fpga/
 │   ├── rtl/             Convolution engine (SystemVerilog)
 │   ├── tb/              Self-checking testbench
@@ -55,6 +57,24 @@ Open `fpga/quartus/lab2.qpf` in Quartus Prime Standard 20.1 (Arria 10 device sup
 
 ### Run the CPU and GPU versions
 See [software/README.md](software/README.md).
+
+---
+
+## How the Three Compare
+Yellow marks where the multiply-adds happen.
+
+### Flow chart
+The FPGA repeats every step on each clock, the CPU loops over every multiply-add, and the GPU gives each output pixel its own thread. The GPU block count is for a 512×512 image with 64 filters.
+
+![Flow charts of the FPGA, CPU and GPU implementations side by side](docs/diagrams/flowchart.png)
+
+### Structure
+![Structure of the FPGA, CPU and GPU implementations, from pixel storage to output](docs/diagrams/structure.png)
+
+### Timing
+![FPGA pipeline timing: 5-clock latency, then one pixel per clock](docs/diagrams/timing-fpga.png)
+
+![CPU timing, one pixel after another, and GPU timing, 1024 threads per block in step](docs/diagrams/timing-cpu-gpu.png)
 
 ---
 
@@ -97,12 +117,18 @@ See [software/README.md](software/README.md).
 - Uses thread blocks and shared memory
 - Optimized for data reuse and parallel execution
 
-### Runtime Comparison (512×512 image, 64 filters)
-| Platform | Runtime |
-|--------|--------|
-| FPGA | **~0.6 ms** |
-| GPU | ~0.49 ms |
-| CPU (O3, 4 threads) | ~33.8 ms |
+### Runtime Comparison (512×512 image)
+| Platform | 1 filter | 64 filters |
+|--------|--------|--------|
+| GPU | 0.015 ms | 0.49 ms |
+| CPU (O3, 1 thread) | 0.53 ms | 33.87 ms |
+| CPU (O3, 4 threads) | 0.53 ms | 33.81 ms |
+| FPGA, 1 module | 0.60 ms (calculated) | 38.2 ms (calculated, one filter after another) |
+| FPGA, 64 modules in parallel | – | 0.60 ms (projected, not built) |
+
+- **FPGA:** 264,243 simulated cycles at the 442.28 MHz maximum frequency, not measured on a board. One module applies one filter at a time. The report estimates that up to 168 modules fit on the device.
+- **GPU:** kernel time only, excluding memory copies.
+- **CPU:** basic (non-intrinsics) version. The 4-thread run shows almost no speedup over 1 thread.
 
 ---
 
