@@ -101,7 +101,8 @@ The FPGA repeats every step on each clock, the CPU loops over every multiply-add
 | Throughput (single module) | **7.47 GOPS** |
 | Throughput (full device, est.) | **1.25 TOPS** |
 | Dynamic Power (single module) | **108 mW** |
-| Energy Efficiency | **104.4 GOPS/W** |
+| Total Power (full device, est.) | **12.66 W** |
+| Energy Efficiency (full device, est.) | **98.8 GOPS/W** |
 
 ---
 
