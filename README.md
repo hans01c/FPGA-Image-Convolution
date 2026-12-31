@@ -100,9 +100,13 @@ The FPGA repeats every step on each clock, the CPU loops over every multiply-add
 | DSP Usage | 9 |
 | Throughput (single module) | **7.47 GOPS** |
 | Throughput (full device, est.) | **1.25 TOPS** |
-| Dynamic Power (single module) | **108 mW** |
-| Total Power (full device, est.) | **12.66 W** |
-| Energy Efficiency (full device, est.) | **98.8 GOPS/W** |
+| Dynamic Power (single module, est.) | **~226 mW** |
+| Total Power (full device, est.) | **~25 W** |
+| Energy Efficiency (full device, est.) | **~50 GOPS/W** |
+
+Power is scaled from the 50 MHz Quartus power analysis (`fpga/reports/lab2.pow.rpt`) to 442.28 MHz. The full-device figures assume 168 modules and have not been verified by building that design.
+
+These values differ from the lab report (108 mW, 12.66 W and 104.4 GOPS/W). The report did not scale routing power with frequency and left out the 1.71 W of device static power. Its 104.4 GOPS/W also used 11.98 W instead of its own 12.66 W total.
 
 ---
 
